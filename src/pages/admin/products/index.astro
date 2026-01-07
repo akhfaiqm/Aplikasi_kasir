@@ -1,0 +1,25 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+
+const resp = await fetch(`https://localhost:3000/products`);
+const products = await resp.json();
+---
+
+<AdminLayout>
+    <h2>Data Products</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {products.map((product:any) => (
+                <tr>
+                    <td>{product.name}</td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</AdminLayout>
